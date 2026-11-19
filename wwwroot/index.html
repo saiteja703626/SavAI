@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>SavAI — Smart answers. Zero chill.</title>
+
+  <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+
+  <button id="sidebar-toggle" class="sidebar-toggle" type="button" aria-label="Close sidebar"
+    aria-controls="recent-chats-sidebar" aria-expanded="true">
+    🪝
+  </button>
+
+<!-- Tow Truck Animation -->
+<div id="tow-truck" class="tow-truck" aria-hidden="true">
+    <img src="images/tow-truck.png" alt="">
+</div>
+
+  <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+  <aside class="recent-chats-sidebar" id="recent-chats-sidebar">
+
+    <!-- Sidebar Branding -->
+    <div class="sidebar-header">
+      <h2>🔥 SavAI</h2>
+      <p>Your privacy is safe. Your dignity isn't.</p>
+    </div>
+
+    <!-- New Chat Button -->
+    <button id="new-chat-button" class="new-chat-button" type="button">
+      ＋ New Chat
+    </button>
+
+    <!-- Fake Recent Chats -->
+    <h3 class="sidebar-section-title">RECENT CHATS</h3>
+
+    <div class="fake-chat-list">
+
+      <button class="fake-chat-item" type="button">
+        How to get rich overnight 💸
+      </button>
+
+      <button class="fake-chat-item" type="button">
+        Does my ex still love me? 💔
+      </button>
+
+      <button class="fake-chat-item" type="button">
+        How to become a genius 🧠
+      </button>
+
+      <button class="fake-chat-item" type="button">
+        Why am I still single? 💀
+      </button>
+
+      <button class="fake-chat-item" type="button">
+        How to survive Monday ☕
+      </button>
+
+    </div>
+
+    <!-- Sidebar Footer -->
+    <p class="sidebar-footer">
+      Powered by free-tier tokens &amp; bad decisions™
+    </p>
+
+  </aside>
+
+
+
+
+  <!-- =====================================
+         MAIN CHAT WINDOW
+    ====================================== -->
+  <main class="chat-container">
+
+    <!-- SavAI Branding -->
+    <header class="chat-header">
+
+      <h1>SavAI</h1>
+
+      <p>The AI your therapist warned you about.</p>
+
+    </header>
+
+
+    <!-- =====================================
+             ROAST-O-METER
+        ====================================== -->
+    <div class="roast-meter">
+
+      <div class="roast-meter-header">
+
+        <span>🔥 ROAST-O-METER™</span>
+
+        <span id="roast-percentage">0%</span>
+
+      </div>
+
+      <div class="roast-meter-track">
+        <div id="roast-meter-fill"></div>
+      </div>
+
+      <p id="roast-status">
+        SavAI hasn't judged you yet. Give it a minute.
+      </p>
+
+    </div>
+
+
+    <!-- =====================================
+             CONVERSATION AREA
+        ====================================== -->
+    <section id="chat-messages" class="chat-messages" aria-label="Conversation" aria-live="polite">
+
+      <div class="message assistant-message">
+        Yo Bruhh, You gonna ask something, or just
+        sit there wasting electricity?
+      </div>
+
+    </section>
+
+
+    <!-- =====================================
+             USER INPUT
+        ====================================== -->
+    <form id="chat-form" class="chat-input-area">
+
+      <input type="text" id="user-input" placeholder="Ask something. I dare you." maxlength="4000" autocomplete="off"
+        aria-label="Your message" required>
+
+      <button type="submit" id="send-button">
+        Send
+      </button>
+
+    </form>
+
+  </main>
+
+
+  <!-- =====================================
+         NEW CHAT CONFIRMATION DIALOG
+    ====================================== -->
+  <dialog id="new-chat-dialog" class="new-chat-dialog">
+
+    <h2>Hold up, legend! 💀</h2>
+
+    <p>
+      Do you really want to start a new chat?
+    </p>
+
+    <p>
+      Your current conversation will be deleted,
+      and you won't be able to access it again.
+      SavAI doesn't save your chats.
+    </p>
+
+    <div class="new-chat-dialog-actions">
+
+      <button id="cancel-new-chat" type="button">
+        No, keep my chat
+      </button>
+
+      <button id="confirm-new-chat" type="button">
+        No problem, start fresh 🔥
+      </button>
+
+    </div>
+
+  </dialog>
+
+
+  <script src="index.js"></script>
+
+</body>
+
+</html>

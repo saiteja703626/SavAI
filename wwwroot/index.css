@@ -1,0 +1,578 @@
+/* Reset default browser spacing */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Main page */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #111218;
+  color: #ffffff;
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Chat window */
+.chat-container {
+  width: 90%;
+  max-width: 850px;
+  height: 90vh;
+
+  background-color: #1b1c25;
+  border: 1px solid #34343e;
+  border-radius: 16px;
+
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Branding */
+.chat-header {
+  padding: 24px;
+  text-align: center;
+  border-bottom: 1px solid #34343e;
+}
+
+.chat-header h1 {
+  color: #f97316;
+  font-size: 30px;
+  margin-bottom: 6px;
+}
+
+.chat-header p {
+  color: #a1a1aa;
+  font-size: 14px;
+}
+
+/* Conversation area */
+.chat-messages {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Shared message styling */
+.message {
+  padding: 14px 18px;
+  border-radius: 14px;
+  max-width: 80%;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* SavAI messages */
+.assistant-message {
+  background-color: #292a35;
+  align-self: flex-start;
+}
+
+/* User messages */
+.user-message {
+  background-color: #f97316;
+  color: #ffffff;
+  align-self: flex-end;
+}
+
+/* Input area */
+.chat-input-area {
+  display: flex;
+  gap: 12px;
+  padding: 20px;
+  border-top: 1px solid #34343e;
+}
+
+.chat-input-area input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+
+  background-color: #292a35;
+  color: #ffffff;
+
+  border: 1px solid #444552;
+  border-radius: 10px;
+  outline: none;
+  font-size: 15px;
+}
+
+.chat-input-area input:focus {
+  border-color: #f97316;
+}
+
+.chat-input-area button {
+  padding: 14px 24px;
+  background-color: #f97316;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.chat-input-area button:hover {
+  background-color: #ea580c;
+}
+
+/* Mobile screens */
+@media (max-width: 600px) {
+  .chat-container {
+    width: 100%;
+    height: 100dvh;
+    border-radius: 0;
+  }
+
+  .chat-messages {
+    padding: 16px;
+  }
+
+  .message {
+    max-width: 90%;
+  }
+
+  .chat-input-area {
+    padding: 12px;
+  }
+
+  .chat-input-area button {
+    padding: 12px 16px;
+  }
+}
+
+/* Send button while SavAI is processing */
+.chat-input-area button:disabled {
+  background-color: #555560;
+  color: #b5b5bd;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+
+/* =========================
+   ROAST-O-METER
+========================= */
+
+.roast-meter {
+  background-color: #1b1c25;
+  border: 1px solid #34343e;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin: 12px 16px;
+}
+
+.roast-meter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  color: #f97316;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.roast-meter-track {
+  width: 100%;
+  height: 9px;
+  background-color: #393943;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#roast-meter-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #f97316, #ef4444);
+  border-radius: 20px;
+  transition: width 0.6s ease;
+}
+
+#roast-status {
+  color: #a1a1aa;
+  font-size: 12px;
+  margin: 10px 0 0;
+}
+
+/* =========================
+   RECENT CHATS SIDEBAR
+========================= */
+
+.recent-chats-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 100vh;
+  height: 100dvh;
+
+  background-color: #15161d;
+  border-right: 1px solid #34343e;
+
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px;
+  box-sizing: border-box;
+
+  z-index: 100;
+}
+
+.sidebar-header h2 {
+  color: #f97316;
+  font-size: 24px;
+  margin: 0 0 8px;
+  padding-right: 48px;
+}
+
+.sidebar-header p {
+  color: #a1a1aa;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.sidebar-section-title {
+  color: #71717a;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  margin: 35px 0 15px;
+}
+
+.fake-chat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fake-chat-item {
+  width: 100%;
+  background-color: transparent;
+  color: #d4d4d8;
+
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+
+  text-align: left;
+  font-size: 13px;
+  cursor: pointer;
+
+  transition: background-color 0.2s ease;
+}
+
+.fake-chat-item:hover {
+  background-color: #292a35;
+  color: #ffffff;
+}
+
+.fake-chat-item:focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 2px;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 20px;
+  color: #71717a;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+
+/* =========================
+   SIDEBAR + CHAT LAYOUT
+========================= */
+
+/* Make room for the fixed sidebar */
+body {
+  padding-left: 260px;
+  box-sizing: border-box;
+  transition: padding-left 0.3s ease;
+}
+
+/* Keep the chat centered in the remaining space */
+.chat-container {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Temporary mobile layout until we add the toggle */
+@media (max-width: 600px) {
+  body {
+    padding-left: 0;
+  }
+
+  .recent-chats-sidebar {
+    display: none;
+  }
+}
+
+
+/* =========================
+   NEW CHAT BUTTON
+========================= */
+
+.new-chat-button {
+  width: 100%;
+  margin-top: 24px;
+  padding: 12px 16px;
+
+  background-color: #f97316;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 10px;
+
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: background-color 0.2s ease;
+}
+
+.new-chat-button:hover {
+  background-color: #ea580c;
+}
+
+/* =========================
+   NEW CHAT CONFIRMATION
+========================= */
+
+.new-chat-dialog {
+  width: min(90%, 430px);
+  box-sizing: border-box;
+  padding: 28px;
+
+  background-color: #1b1c25;
+  color: #ffffff;
+
+  border: 1px solid #444552;
+  border-radius: 16px;
+}
+
+.new-chat-dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.75);
+}
+
+.new-chat-dialog h2 {
+  color: #f97316;
+  font-size: 22px;
+  margin: 0 0 16px;
+}
+
+.new-chat-dialog p {
+  color: #d4d4d8;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.new-chat-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.new-chat-dialog-actions button {
+  padding: 11px 14px;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#cancel-new-chat {
+  background-color: #393943;
+  color: #ffffff;
+}
+
+#cancel-new-chat:hover {
+  background-color: #4b4b58;
+}
+
+#confirm-new-chat {
+  background-color: #f97316;
+  color: #ffffff;
+}
+
+#confirm-new-chat:hover {
+  background-color: #ea580c;
+}
+
+
+/* =========================
+   SIDEBAR TOGGLE BUTTON
+========================= */
+
+.sidebar-toggle {
+  position: fixed;
+  top: 18px;
+  left: 202px;
+
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: #292a35;
+  color: #f97316;
+
+  border: 1px solid #444552;
+  border-radius: 10px;
+
+  font-size: 22px;
+  cursor: pointer;
+
+  z-index: 200;
+
+  transition:
+    left 0.3s ease,
+    background-color 0.2s ease;
+}
+
+.sidebar-toggle:hover {
+  background-color: #393943;
+}
+
+.sidebar-toggle:focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 3px;
+}
+
+/* Temporary positioning for smaller screens */
+@media (max-width: 600px) {
+  .sidebar-toggle {
+    left: 12px;
+    top: 12px;
+  }
+}
+
+
+/* =========================
+   TOW TRUCK ANIMATION
+========================= */
+
+.tow-truck {
+  position: fixed;
+
+  /* Start outside the right edge */
+  left: 100vw;
+  bottom: 35px;
+
+  width: 180px;
+  height: 110px;
+
+  z-index: 300;
+
+  pointer-events: none;
+
+  /* Hidden until animation starts */
+  visibility: hidden;
+}
+
+/* Tow truck image */
+.tow-truck img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Truck becomes visible when activated */
+.tow-truck.active {
+  visibility: visible;
+}
+
+/* Smaller truck on mobile */
+@media (max-width: 600px) {
+  .tow-truck {
+    width: 120px;
+    height: 80px;
+    bottom: 20px;
+  }
+}
+
+
+/* =========================
+   TRUCK DRIVING ANIMATION
+========================= */
+
+@keyframes truckDriveIn {
+
+  /* Truck starts outside the screen */
+  0% {
+    left: 100vw;
+  }
+
+  /* Truck approaches the sidebar */
+  100% {
+    left: 210px;
+  }
+}
+
+/* Activate the driving animation */
+.tow-truck.driving {
+  visibility: visible;
+
+  animation: truckDriveIn 2s linear forwards;
+}
+
+
+/* =========================
+   SIDEBAR TOWING ANIMATION
+========================= */
+
+/* Move the sidebar off-screen to the left */
+@keyframes sidebarTowAway {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+
+/* Truck travels the same distance as the sidebar */
+@keyframes truckTowAway {
+  0% {
+    left: 210px;
+  }
+
+  100% {
+    left: -50px;
+  }
+}
+
+
+/* Sidebar moves when the truck starts towing */
+.recent-chats-sidebar.being-towed {
+  animation: sidebarTowAway 1.5s ease-in forwards;
+}
+
+/* Truck pulls the sidebar */
+.tow-truck.towing {
+  visibility: visible;
+  animation: truckTowAway 1.5s ease-in forwards;
+}
+
+/* sidebar toggle disabled */
+.sidebar-toggle:disabled {
+    cursor: wait;
+    opacity: 0.6;
+}

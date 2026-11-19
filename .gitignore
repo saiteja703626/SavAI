@@ -1,0 +1,24 @@
+# .NET build files
+bin/
+obj/
+
+# IDE files
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Local configuration and secrets
+appsettings.Development.json
+appsettings.Local.json
+.env
+.env.*
+secrets.json
+
+# Temporary files
+*.log
+*.tmp
+
+# Local API testing files
+invalid-request.json
+test-request.json
