@@ -21,7 +21,6 @@ const confirmNewChat = document.getElementById("confirm-new-chat");
 // Sidebar animation elements
 const sidebarToggle = document.getElementById("sidebar-toggle");
 const sidebar = document.getElementById("recent-chats-sidebar");
-const towTruck = document.getElementById("tow-truck");
 
 // Sidebar animation state
 let sidebarOpen = true;
@@ -237,64 +236,83 @@ confirmNewChat.addEventListener("click", function () {
 
 /* =========================
    SIDEBAR TOGGLE ANIMATION
+   (crane.js runs the truck + crane sequences)
 ========================= */
 
-sidebarToggle.addEventListener("click", function () {
+const SIDEBAR_WIDTH = 260;
 
-    // Prevent repeated clicks during animation
-    if (sidebarAnimating) {
-        return;
+function finishClose() {
+  sidebarOpen = false;
+
+  // Keep the sidebar off-screen
+  sidebar.style.transform = "translateX(-100%)";
+
+  // Expand the chat into the available space
+  document.body.style.transition = "";
+  document.body.style.paddingLeft = "0";
+
+  // Move the toggle button to the top-left
+  sidebarToggle.style.transition = "";
+  sidebarToggle.style.left = "12px";
+  sidebarToggle.setAttribute("aria-expanded", "false");
+  sidebarToggle.setAttribute("aria-label", "Open sidebar");
+}
+
+function finishOpen() {
+  sidebarOpen = true;
+
+  // Hand control back to the stylesheet (sidebar in place, chat shifted right)
+  sidebar.style.transform = "";
+  document.body.style.transition = "";
+  document.body.style.paddingLeft = "";
+
+  sidebarToggle.style.transition = "";
+  sidebarToggle.style.left = "";
+  sidebarToggle.setAttribute("aria-expanded", "true");
+  sidebarToggle.setAttribute("aria-label", "Close sidebar");
+}
+
+sidebarToggle.addEventListener("click", async function () {
+
+  // Prevent repeated clicks during animation
+  if (sidebarAnimating) {
+    return;
+  }
+
+  sidebarAnimating = true;
+  sidebarToggle.disabled = true;
+
+  const opening = !sidebarOpen;
+  const isMobile = window.matchMedia("(max-width: 600px)").matches;
+  const reduceMotion =
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  try {
+    if (!reduceMotion && !isMobile && window.runCraneTow) {
+      if (opening) {
+        // Crane hoists the sidebar in from the top-left corner
+        await window.runCraneOpen(sidebar, {
+          onPullStart: function (ms) {
+            // Slide the chat and the toggle button over in sync with the pull
+            document.body.style.transition = "padding-left " + ms + "ms ease-in-out";
+            document.body.style.paddingLeft = SIDEBAR_WIDTH + "px";
+            sidebarToggle.style.transition =
+              "left " + ms + "ms ease-in-out, background-color 0.2s ease";
+            sidebarToggle.style.left = "202px";
+          }
+        });
+      } else {
+        // Truck tows the sidebar away
+        await window.runCraneTow(sidebar);
+      }
     }
-
-    // For now, only implement closing
-    if (!sidebarOpen) {
-        return;
+  } finally {
+    if (opening) {
+      finishOpen();
+    } else {
+      finishClose();
     }
-
-    sidebarAnimating = true;
-    sidebarToggle.disabled = true;
-
-    // Start the truck driving toward the sidebar
-    towTruck.classList.add("driving");
-
-    // Wait for the truck to arrive
-    setTimeout(function () {
-
-        // Stop driving and start towing
-        towTruck.classList.remove("driving");
-        towTruck.classList.add("towing");
-
-        // Pull the sidebar away
-        sidebar.classList.add("being-towed");
-
-        // Wait for towing to finish
-        setTimeout(function () {
-
-            sidebarOpen = false;
-            sidebarAnimating = false;
-
-            // Hide the truck
-            towTruck.classList.remove("towing");
-
-            // Keep the sidebar off-screen
-            sidebar.style.transform = "translateX(-100%)";
-            sidebar.classList.remove("being-towed");
-
-            // Expand the chat into the available space
-            document.body.style.paddingLeft = "0";
-
-            // Move the toggle button to the top-left
-            sidebarToggle.style.left = "12px";
-
-            // Update the toggle button
-            sidebarToggle.setAttribute("aria-expanded", "false");
-            sidebarToggle.setAttribute("aria-label", "Open sidebar");
-
-            sidebarToggle.disabled = false;
-
-        }, 1500);
-
-    }, 2000);
-
+    sidebarAnimating = false;
+    sidebarToggle.disabled = false;
+  }
 });
-

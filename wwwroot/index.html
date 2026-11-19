@@ -17,10 +17,79 @@
     🪝
   </button>
 
-<!-- Tow Truck Animation -->
-<div id="tow-truck" class="tow-truck" aria-hidden="true">
-    <img src="images/tow-truck.png" alt="">
-</div>
+<!-- Crane truck (drawn and animated by crane.js) -->
+  <svg id="crane-stage" class="crane-stage" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <ellipse id="c-shadow" rx="120" ry="5" fill="#000" opacity="0.35"/>
+
+    <g id="c-truck">
+      <!-- outriggers -->
+      <rect id="rig-f" x="92" y="-30" width="8" height="12" fill="#71717a"/>
+      <rect id="pad-f" x="85" y="-22" width="22" height="4" rx="1.5" fill="#3f3f46"/>
+      <rect id="rig-r" x="208" y="-30" width="8" height="12" fill="#71717a"/>
+      <rect id="pad-r" x="201" y="-22" width="22" height="4" rx="1.5" fill="#3f3f46"/>
+
+      <!-- chassis, deck, pedestal -->
+      <rect x="0" y="-32" width="220" height="12" rx="3" fill="#27272a"/>
+      <rect x="70" y="-46" width="150" height="14" rx="2" fill="#3f3f46"/>
+      <text x="76" y="-35.5" fill="#f97316" font-size="8" font-weight="700" font-family="Arial, sans-serif">SAVAI TOW</text>
+      <rect x="128" y="-66" width="40" height="20" rx="3" fill="#52525b"/>
+
+      <!-- cab -->
+      <path d="M0 -32 V-58 Q0 -62 4 -62 H14 L28 -88 Q30 -92 34 -92 H66 V-32 Z" fill="#f97316"/>
+      <path d="M19 -62 L31 -85 H61 V-62 Z" fill="#bae6fd" opacity="0.9"/>
+      <rect x="0" y="-52" width="5" height="8" rx="1" fill="#fde68a"/>
+      <rect id="c-beacon" x="42" y="-98" width="12" height="6" rx="2" fill="#fbbf24"/>
+
+      <!-- wheels -->
+      <g transform="translate(36 -16)">
+        <circle r="16" fill="#18181b"/>
+        <g id="spin-1"><circle r="9" fill="#52525b"/>
+          <line x1="-9" y1="0" x2="9" y2="0" stroke="#a1a1aa" stroke-width="2"/>
+          <line x1="0" y1="-9" x2="0" y2="9" stroke="#a1a1aa" stroke-width="2"/></g>
+        <circle r="3" fill="#a1a1aa"/>
+      </g>
+      <g transform="translate(150 -16)">
+        <circle r="16" fill="#18181b"/>
+        <g id="spin-2"><circle r="9" fill="#52525b"/>
+          <line x1="-9" y1="0" x2="9" y2="0" stroke="#a1a1aa" stroke-width="2"/>
+          <line x1="0" y1="-9" x2="0" y2="9" stroke="#a1a1aa" stroke-width="2"/></g>
+        <circle r="3" fill="#a1a1aa"/>
+      </g>
+      <g transform="translate(192 -16)">
+        <circle r="16" fill="#18181b"/>
+        <g id="spin-3"><circle r="9" fill="#52525b"/>
+          <line x1="-9" y1="0" x2="9" y2="0" stroke="#a1a1aa" stroke-width="2"/>
+          <line x1="0" y1="-9" x2="0" y2="9" stroke="#a1a1aa" stroke-width="2"/></g>
+        <circle r="3" fill="#a1a1aa"/>
+      </g>
+
+      <!-- luffing cylinder -->
+      <line id="c-cyl-barrel" stroke="#71717a" stroke-width="7" stroke-linecap="round"/>
+      <line id="c-cyl-rod" stroke="#d4d4d8" stroke-width="4" stroke-linecap="round"/>
+
+      <!-- telescopic boom (sections slide out of the base) -->
+      <g id="c-boom">
+        <rect id="c-tip" x="44" y="-2.5" width="32" height="5" fill="#ffedd5" stroke="#7c2d12" stroke-width="0.8"/>
+        <rect id="c-inner" x="30" y="-4" width="46" height="8" fill="#fed7aa" stroke="#7c2d12" stroke-width="0.8"/>
+        <rect id="c-mid" x="16" y="-5.5" width="60" height="11" fill="#fdba74" stroke="#7c2d12" stroke-width="0.8"/>
+        <rect x="-8" y="-7" width="84" height="14" rx="2" fill="#f97316" stroke="#7c2d12" stroke-width="1.5"/>
+        <circle id="c-sheave" cx="76" cy="0" r="4.5" fill="#3f3f46" stroke="#fbbf24" stroke-width="1.5"/>
+        <circle r="5" fill="#27272a"/>
+      </g>
+    </g>
+
+    <!-- cable, hook and the sidebar's lifting eye (viewport coordinates) -->
+    <polyline id="c-rope" fill="none" stroke="#e4e4e7" stroke-width="2" stroke-linejoin="round"/>
+    <g id="c-lug">
+      <rect x="-22" y="-8" width="8" height="16" rx="2" fill="#52525b"/>
+      <rect x="-16" y="-3" width="12" height="6" fill="#71717a"/>
+      <circle r="4.5" fill="none" stroke="#d4d4d8" stroke-width="3"/>
+    </g>
+    <g id="c-hook">
+      <circle r="3.5" fill="none" stroke="#fbbf24" stroke-width="2"/>
+      <path d="M0 3.5 V10 C0 19 -11 19 -11 10" fill="none" stroke="#fbbf24" stroke-width="3.2" stroke-linecap="round"/>
+    </g>
+  </svg>
 
   <!-- =====================================
          SIDEBAR
@@ -176,6 +245,7 @@
   </dialog>
 
 
+  <script src="crane.js"></script>
   <script src="index.js"></script>
 
 </body>

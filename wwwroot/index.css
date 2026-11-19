@@ -464,115 +464,26 @@ body {
 
 
 /* =========================
-   TOW TRUCK ANIMATION
+   CRANE TRUCK (SVG drawn by crane.js)
 ========================= */
 
-.tow-truck {
+.crane-stage {
   position: fixed;
-
-  /* Start outside the right edge */
-  left: 100vw;
-  bottom: 35px;
-
-  width: 180px;
-  height: 110px;
-
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
   z-index: 300;
-
   pointer-events: none;
-
-  /* Hidden until animation starts */
-  visibility: hidden;
+  display: none;
+  overflow: visible;
 }
 
-/* Tow truck image */
-.tow-truck img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-/* Truck becomes visible when activated */
-.tow-truck.active {
-  visibility: visible;
-}
-
-/* Smaller truck on mobile */
-@media (max-width: 600px) {
-  .tow-truck {
-    width: 120px;
-    height: 80px;
-    bottom: 20px;
-  }
-}
-
-
-/* =========================
-   TRUCK DRIVING ANIMATION
-========================= */
-
-@keyframes truckDriveIn {
-
-  /* Truck starts outside the screen */
-  0% {
-    left: 100vw;
-  }
-
-  /* Truck approaches the sidebar */
-  100% {
-    left: 210px;
-  }
-}
-
-/* Activate the driving animation */
-.tow-truck.driving {
-  visibility: visible;
-
-  animation: truckDriveIn 2s linear forwards;
-}
-
-
-/* =========================
-   SIDEBAR TOWING ANIMATION
-========================= */
-
-/* Move the sidebar off-screen to the left */
-@keyframes sidebarTowAway {
-  0% {
-    transform: translateX(0);
-  }
-
-  100% {
-    transform: translateX(-100%);
-  }
-}
-
-
-/* Truck travels the same distance as the sidebar */
-@keyframes truckTowAway {
-  0% {
-    left: 210px;
-  }
-
-  100% {
-    left: -50px;
-  }
-}
-
-
-/* Sidebar moves when the truck starts towing */
-.recent-chats-sidebar.being-towed {
-  animation: sidebarTowAway 1.5s ease-in forwards;
-}
-
-/* Truck pulls the sidebar */
-.tow-truck.towing {
-  visibility: visible;
-  animation: truckTowAway 1.5s ease-in forwards;
+.crane-stage.active {
+  display: block;
 }
 
 /* sidebar toggle disabled */
 .sidebar-toggle:disabled {
-    cursor: wait;
-    opacity: 0.6;
+  cursor: wait;
+  opacity: 0.6;
 }
