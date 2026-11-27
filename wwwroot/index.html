@@ -6,8 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>SavAI — Smart answers. Zero chill.</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
   <link rel="stylesheet" href="index.css">
+  <!-- Markdown, HTML sanitisation, and mathematical notation -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
 </head>
 
 <body>
@@ -17,77 +20,84 @@
     🪝
   </button>
 
-<!-- Crane truck (drawn and animated by crane.js) -->
+  <!-- Crane truck (drawn and animated by crane.js) -->
   <svg id="crane-stage" class="crane-stage" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <ellipse id="c-shadow" rx="120" ry="5" fill="#000" opacity="0.35"/>
+    <ellipse id="c-shadow" rx="120" ry="5" fill="#000" opacity="0.35" />
 
     <g id="c-truck">
       <!-- outriggers -->
-      <rect id="rig-f" x="92" y="-30" width="8" height="12" fill="#71717a"/>
-      <rect id="pad-f" x="85" y="-22" width="22" height="4" rx="1.5" fill="#3f3f46"/>
-      <rect id="rig-r" x="208" y="-30" width="8" height="12" fill="#71717a"/>
-      <rect id="pad-r" x="201" y="-22" width="22" height="4" rx="1.5" fill="#3f3f46"/>
+      <rect id="rig-f" x="92" y="-30" width="8" height="12" fill="#71717a" />
+      <rect id="pad-f" x="85" y="-22" width="22" height="4" rx="1.5" fill="#3f3f46" />
+      <rect id="rig-r" x="208" y="-30" width="8" height="12" fill="#71717a" />
+      <rect id="pad-r" x="201" y="-22" width="22" height="4" rx="1.5" fill="#3f3f46" />
 
       <!-- chassis, deck, pedestal -->
-      <rect x="0" y="-32" width="220" height="12" rx="3" fill="#27272a"/>
-      <rect x="70" y="-46" width="150" height="14" rx="2" fill="#3f3f46"/>
-      <text x="76" y="-35.5" fill="#f97316" font-size="8" font-weight="700" font-family="Arial, sans-serif">SAVAI TOW</text>
-      <rect x="128" y="-66" width="40" height="20" rx="3" fill="#52525b"/>
+      <rect x="0" y="-32" width="220" height="12" rx="3" fill="#27272a" />
+      <rect x="70" y="-46" width="150" height="14" rx="2" fill="#3f3f46" />
+      <text x="76" y="-35.5" fill="#f97316" font-size="8" font-weight="700" font-family="Arial, sans-serif">SAVAI
+        TOW</text>
+      <rect x="128" y="-66" width="40" height="20" rx="3" fill="#52525b" />
 
       <!-- cab -->
-      <path d="M0 -32 V-58 Q0 -62 4 -62 H14 L28 -88 Q30 -92 34 -92 H66 V-32 Z" fill="#f97316"/>
-      <path d="M19 -62 L31 -85 H61 V-62 Z" fill="#bae6fd" opacity="0.9"/>
-      <rect x="0" y="-52" width="5" height="8" rx="1" fill="#fde68a"/>
-      <rect id="c-beacon" x="42" y="-98" width="12" height="6" rx="2" fill="#fbbf24"/>
+      <path d="M0 -32 V-58 Q0 -62 4 -62 H14 L28 -88 Q30 -92 34 -92 H66 V-32 Z" fill="#f97316" />
+      <path d="M19 -62 L31 -85 H61 V-62 Z" fill="#bae6fd" opacity="0.9" />
+      <rect x="0" y="-52" width="5" height="8" rx="1" fill="#fde68a" />
+      <rect id="c-beacon" x="42" y="-98" width="12" height="6" rx="2" fill="#fbbf24" />
 
       <!-- wheels -->
       <g transform="translate(36 -16)">
-        <circle r="16" fill="#18181b"/>
-        <g id="spin-1"><circle r="9" fill="#52525b"/>
-          <line x1="-9" y1="0" x2="9" y2="0" stroke="#a1a1aa" stroke-width="2"/>
-          <line x1="0" y1="-9" x2="0" y2="9" stroke="#a1a1aa" stroke-width="2"/></g>
-        <circle r="3" fill="#a1a1aa"/>
+        <circle r="16" fill="#18181b" />
+        <g id="spin-1">
+          <circle r="9" fill="#52525b" />
+          <line x1="-9" y1="0" x2="9" y2="0" stroke="#a1a1aa" stroke-width="2" />
+          <line x1="0" y1="-9" x2="0" y2="9" stroke="#a1a1aa" stroke-width="2" />
+        </g>
+        <circle r="3" fill="#a1a1aa" />
       </g>
       <g transform="translate(150 -16)">
-        <circle r="16" fill="#18181b"/>
-        <g id="spin-2"><circle r="9" fill="#52525b"/>
-          <line x1="-9" y1="0" x2="9" y2="0" stroke="#a1a1aa" stroke-width="2"/>
-          <line x1="0" y1="-9" x2="0" y2="9" stroke="#a1a1aa" stroke-width="2"/></g>
-        <circle r="3" fill="#a1a1aa"/>
+        <circle r="16" fill="#18181b" />
+        <g id="spin-2">
+          <circle r="9" fill="#52525b" />
+          <line x1="-9" y1="0" x2="9" y2="0" stroke="#a1a1aa" stroke-width="2" />
+          <line x1="0" y1="-9" x2="0" y2="9" stroke="#a1a1aa" stroke-width="2" />
+        </g>
+        <circle r="3" fill="#a1a1aa" />
       </g>
       <g transform="translate(192 -16)">
-        <circle r="16" fill="#18181b"/>
-        <g id="spin-3"><circle r="9" fill="#52525b"/>
-          <line x1="-9" y1="0" x2="9" y2="0" stroke="#a1a1aa" stroke-width="2"/>
-          <line x1="0" y1="-9" x2="0" y2="9" stroke="#a1a1aa" stroke-width="2"/></g>
-        <circle r="3" fill="#a1a1aa"/>
+        <circle r="16" fill="#18181b" />
+        <g id="spin-3">
+          <circle r="9" fill="#52525b" />
+          <line x1="-9" y1="0" x2="9" y2="0" stroke="#a1a1aa" stroke-width="2" />
+          <line x1="0" y1="-9" x2="0" y2="9" stroke="#a1a1aa" stroke-width="2" />
+        </g>
+        <circle r="3" fill="#a1a1aa" />
       </g>
 
       <!-- luffing cylinder -->
-      <line id="c-cyl-barrel" stroke="#71717a" stroke-width="7" stroke-linecap="round"/>
-      <line id="c-cyl-rod" stroke="#d4d4d8" stroke-width="4" stroke-linecap="round"/>
+      <line id="c-cyl-barrel" stroke="#71717a" stroke-width="7" stroke-linecap="round" />
+      <line id="c-cyl-rod" stroke="#d4d4d8" stroke-width="4" stroke-linecap="round" />
 
       <!-- telescopic boom (sections slide out of the base) -->
       <g id="c-boom">
-        <rect id="c-tip" x="44" y="-2.5" width="32" height="5" fill="#ffedd5" stroke="#7c2d12" stroke-width="0.8"/>
-        <rect id="c-inner" x="30" y="-4" width="46" height="8" fill="#fed7aa" stroke="#7c2d12" stroke-width="0.8"/>
-        <rect id="c-mid" x="16" y="-5.5" width="60" height="11" fill="#fdba74" stroke="#7c2d12" stroke-width="0.8"/>
-        <rect x="-8" y="-7" width="84" height="14" rx="2" fill="#f97316" stroke="#7c2d12" stroke-width="1.5"/>
-        <circle id="c-sheave" cx="76" cy="0" r="4.5" fill="#3f3f46" stroke="#fbbf24" stroke-width="1.5"/>
-        <circle r="5" fill="#27272a"/>
+        <rect id="c-tip" x="44" y="-2.5" width="32" height="5" fill="#ffedd5" stroke="#7c2d12" stroke-width="0.8" />
+        <rect id="c-inner" x="30" y="-4" width="46" height="8" fill="#fed7aa" stroke="#7c2d12" stroke-width="0.8" />
+        <rect id="c-mid" x="16" y="-5.5" width="60" height="11" fill="#fdba74" stroke="#7c2d12" stroke-width="0.8" />
+        <rect x="-8" y="-7" width="84" height="14" rx="2" fill="#f97316" stroke="#7c2d12" stroke-width="1.5" />
+        <circle id="c-sheave" cx="76" cy="0" r="4.5" fill="#3f3f46" stroke="#fbbf24" stroke-width="1.5" />
+        <circle r="5" fill="#27272a" />
       </g>
     </g>
 
     <!-- cable, hook and the sidebar's lifting eye (viewport coordinates) -->
-    <polyline id="c-rope" fill="none" stroke="#e4e4e7" stroke-width="2" stroke-linejoin="round"/>
+    <polyline id="c-rope" fill="none" stroke="#e4e4e7" stroke-width="2" stroke-linejoin="round" />
     <g id="c-lug">
-      <rect x="-22" y="-8" width="8" height="16" rx="2" fill="#52525b"/>
-      <rect x="-16" y="-3" width="12" height="6" fill="#71717a"/>
-      <circle r="4.5" fill="none" stroke="#d4d4d8" stroke-width="3"/>
+      <rect x="-22" y="-8" width="8" height="16" rx="2" fill="#52525b" />
+      <rect x="-16" y="-3" width="12" height="6" fill="#71717a" />
+      <circle r="4.5" fill="none" stroke="#d4d4d8" stroke-width="3" />
     </g>
     <g id="c-hook">
-      <circle r="3.5" fill="none" stroke="#fbbf24" stroke-width="2"/>
-      <path d="M0 3.5 V10 C0 19 -11 19 -11 10" fill="none" stroke="#fbbf24" stroke-width="3.2" stroke-linecap="round"/>
+      <circle r="3.5" fill="none" stroke="#fbbf24" stroke-width="2" />
+      <path d="M0 3.5 V10 C0 19 -11 19 -11 10" fill="none" stroke="#fbbf24" stroke-width="3.2" stroke-linecap="round" />
     </g>
   </svg>
 
@@ -112,23 +122,23 @@
 
     <div class="fake-chat-list">
 
-      <button class="fake-chat-item" type="button">
+      <button class="fake-chat-item" type="button" data-scene="court">
         How to get rich overnight 💸
       </button>
 
-      <button class="fake-chat-item" type="button">
+      <button class="fake-chat-item" type="button" data-scene="graveyard">
         Does my ex still love me? 💔
       </button>
 
-      <button class="fake-chat-item" type="button">
+      <button class="fake-chat-item" type="button" data-scene="department">
         How to become a genius 🧠
       </button>
 
-      <button class="fake-chat-item" type="button">
+      <button class="fake-chat-item" type="button" data-scene="cursed">
         Why am I still single? 💀
       </button>
 
-      <button class="fake-chat-item" type="button">
+      <button class="fake-chat-item" type="button" data-scene="mimic">
         How to survive Monday ☕
       </button>
 
@@ -156,7 +166,18 @@
 
       <p>The AI your therapist warned you about.</p>
 
+
+      <button id="features-button" class="features-button" type="button" aria-haspopup="dialog"
+        aria-controls="features-dialog" aria-label="Explore Features" title="Explore Features">⚡ Explore
+        Features</button>
+
+      <button id="about-button" class="about-button" type="button" aria-haspopup="dialog" aria-expanded="false"
+        aria-label="About Me" title="About Me">✨ About
+        me</button>
+
+
     </header>
+
 
 
     <!-- =====================================
@@ -201,8 +222,8 @@
         ====================================== -->
     <form id="chat-form" class="chat-input-area">
 
-      <input type="text" id="user-input" placeholder="Ask something. I dare you." maxlength="4000" autocomplete="off"
-        aria-label="Your message" required>
+      <textarea id="user-input" placeholder="Ask something. I dare you." maxlength="4000" rows="1"
+        aria-label="Your message" required></textarea>
 
       <button type="submit" id="send-button">
         Send
@@ -245,8 +266,323 @@
   </dialog>
 
 
+  <!-- =====================================
+         ABOUT ME PORTALS (sorcerer + 3 portals)
+    ====================================== -->
+  <div id="portal-stage" class="portal-stage" role="dialog" aria-modal="true" aria-labelledby="portal-title"
+    aria-hidden="true">
+
+    <div id="portal-backdrop" class="portal-backdrop"></div>
+
+    <!-- Portal 1: big, top-left -->
+    <div class="portal portal-1">
+      <svg class="portal-ring" viewBox="-110 -110 220 220" aria-hidden="true">
+        <g class="ring-a">
+          <circle r="104" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 7" />
+        </g>
+        <g class="ring-b">
+          <circle r="98" fill="none" stroke="#f97316" stroke-width="4" stroke-linecap="round"
+            stroke-dasharray="44 14 8 14" />
+        </g>
+        <circle r="92" fill="none" stroke="rgba(249,115,22,0.45)" stroke-width="1" />
+        <g class="spark-layer"></g>
+      </svg>
+      <div class="portal-disc">
+        <div class="portal-content">
+          <h2 id="portal-title">About SavAI</h2>
+          <p>SavAI is a sarcastic AI chatbot powered by Google Gemini and built with ASP.NET Core. It answers your
+            questions while occasionally questioning your life choices.</p>
+        </div>
+      </div>
+      <button id="portal-close" class="portal-close" type="button" aria-label="Close About me">✕</button>
+    </div>
+
+    <!-- Portal 2: small, middle-right -->
+    <div class="portal portal-2">
+      <svg class="portal-ring" viewBox="-110 -110 220 220" aria-hidden="true">
+        <g class="ring-a">
+          <circle r="104" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 7" />
+        </g>
+        <g class="ring-b">
+          <circle r="98" fill="none" stroke="#f97316" stroke-width="4" stroke-linecap="round"
+            stroke-dasharray="44 14 8 14" />
+        </g>
+        <circle r="92" fill="none" stroke="rgba(249,115,22,0.45)" stroke-width="1" />
+        <g class="spark-layer"></g>
+      </svg>
+      <div class="portal-disc">
+        <div class="portal-content">
+          <h2>Features</h2>
+          <p>AI-powered chat, Roast-O-Meter, animated crane sidebar, and New Chat.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Portal 3: small, bottom-middle -->
+    <div class="portal portal-3">
+      <svg class="portal-ring" viewBox="-110 -110 220 220" aria-hidden="true">
+        <g class="ring-a">
+          <circle r="104" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 7" />
+        </g>
+        <g class="ring-b">
+          <circle r="98" fill="none" stroke="#f97316" stroke-width="4" stroke-linecap="round"
+            stroke-dasharray="44 14 8 14" />
+        </g>
+        <circle r="92" fill="none" stroke="rgba(249,115,22,0.45)" stroke-width="1" />
+        <g class="spark-layer"></g>
+      </svg>
+      <div class="portal-disc">
+        <div class="portal-content">
+          <h2>Technologies</h2>
+          <p>C#, .NET 10, ASP.NET Core, Gemini API, JavaScript, HTML, CSS, and SVG.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- The sorcerer (original character, front view, two hands) -->
+    <div class="sorcerer" aria-hidden="true">
+      <svg class="sorcerer-svg" viewBox="0 0 200 320">
+        <defs>
+          <radialGradient id="g-skin" cx="50%" cy="40%" r="65%">
+            <stop offset="0" stop-color="#f8d9b8" />
+            <stop offset="0.7" stop-color="#e2b48b" />
+            <stop offset="1" stop-color="#c58f68" />
+          </radialGradient>
+          <linearGradient id="g-robe" x1="0" x2="1">
+            <stop offset="0" stop-color="#2a2878" />
+            <stop offset="0.5" stop-color="#3b3aa0" />
+            <stop offset="1" stop-color="#22205f" />
+          </linearGradient>
+          <linearGradient id="g-cape" x1="0" x2="1">
+            <stop offset="0" stop-color="#7c2d12" />
+            <stop offset="0.5" stop-color="#b9461b" />
+            <stop offset="1" stop-color="#7c2d12" />
+          </linearGradient>
+          <linearGradient id="g-trim" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fb923c" />
+            <stop offset="1" stop-color="#c2410c" />
+          </linearGradient>
+          <linearGradient id="g-beard" x1="0" x2="1">
+            <stop offset="0" stop-color="#6b7280" />
+            <stop offset="0.25" stop-color="#2f2520" />
+            <stop offset="0.75" stop-color="#2f2520" />
+            <stop offset="1" stop-color="#6b7280" />
+          </linearGradient>
+        </defs>
+
+        <ellipse cx="100" cy="313" rx="68" ry="7" fill="#000" opacity="0.4" />
+
+        <g class="sorcerer-body">
+          <!-- cape -->
+          <path d="M54 116 Q20 200 14 308 H186 Q180 200 146 116 Z" fill="url(#g-cape)" />
+          <path d="M60 120 Q34 200 30 306 H170 Q166 200 140 120 Z" fill="#3b1306" opacity="0.45" />
+
+          <!-- boots -->
+          <ellipse class="foot f1" cx="76" cy="309" rx="15" ry="6" fill="#1c1917" />
+          <ellipse class="foot f2" cx="124" cy="309" rx="15" ry="6" fill="#1c1917" />
+
+          <!-- robe -->
+          <path d="M62 118 Q100 106 138 118 L154 306 H46 Z" fill="url(#g-robe)" />
+          <path d="M72 150 Q68 230 62 304 M128 150 Q132 230 138 304 M100 176 V306" stroke="rgba(0,0,0,0.28)"
+            stroke-width="2" fill="none" />
+          <path d="M80 118 L100 176 L120 118 Z" fill="#1a1743" />
+          <rect x="52" y="196" width="96" height="12" fill="url(#g-trim)" />
+          <circle cx="100" cy="202" r="9" fill="#fbbf24" stroke="#92400e" stroke-width="1.5" />
+          <circle cx="100" cy="202" r="4" fill="#f97316" />
+
+          <!-- collar -->
+          <path d="M64 122 L44 70 Q62 94 88 100 L92 124 Z" fill="url(#g-trim)" stroke="#7c2d12" stroke-width="1.5" />
+          <path d="M136 122 L156 70 Q138 94 112 100 L108 124 Z" fill="url(#g-trim)" stroke="#7c2d12"
+            stroke-width="1.5" />
+
+          <!-- neck, ears, face -->
+          <path d="M89 92 H111 V122 Q100 128 89 122 Z" fill="#cf9a72" />
+          <ellipse cx="75" cy="68" rx="4.5" ry="8" fill="#dba983" />
+          <ellipse cx="125" cy="68" rx="4.5" ry="8" fill="#dba983" />
+          <path d="M76 62 Q76 36 100 36 Q124 36 124 62 Q124 82 112 94 Q100 104 88 94 Q76 82 76 62 Z"
+            fill="url(#g-skin)" />
+          <ellipse cx="85" cy="76" rx="6" ry="4" fill="#f6c9a0" opacity="0.35" />
+          <ellipse cx="115" cy="76" rx="6" ry="4" fill="#f6c9a0" opacity="0.35" />
+
+          <!-- hair -->
+          <path d="M74 62 Q69 28 100 27 Q131 28 126 62 Q124 44 100 41 Q76 44 74 62 Z" fill="#2a211c" />
+          <path d="M74 62 Q73 50 78 43 Q77 54 78.5 62 Z" fill="#cbd5e1" />
+          <path d="M126 62 Q127 50 122 43 Q123 54 121.5 62 Z" fill="#cbd5e1" />
+          <path d="M86 46 Q100 42 114 46" stroke="#b98262" stroke-width="1" fill="none" opacity="0.3" />
+
+          <!-- brows -->
+          <path d="M81 56 Q89 51.5 97 55.5" stroke="#2a211c" stroke-width="2.8" stroke-linecap="round" fill="none" />
+          <path d="M103 55.5 Q111 51.5 119 56" stroke="#2a211c" stroke-width="2.8" stroke-linecap="round" fill="none" />
+
+          <!-- eyes -->
+          <g class="eyes">
+            <ellipse cx="89" cy="64" rx="6.2" ry="3.4" fill="#f8fafc" />
+            <circle class="iris" cx="89" cy="64" r="2.8" fill="#3f4b5b" />
+            <circle cx="89" cy="64" r="1.1" fill="#0b0b0f" />
+            <circle cx="90" cy="63" r="0.6" fill="#fff" />
+            <ellipse cx="111" cy="64" rx="6.2" ry="3.4" fill="#f8fafc" />
+            <circle class="iris" cx="111" cy="64" r="2.8" fill="#3f4b5b" />
+            <circle cx="111" cy="64" r="1.1" fill="#0b0b0f" />
+            <circle cx="112" cy="63" r="0.6" fill="#fff" />
+          </g>
+          <path d="M82.5 64 Q89 59.5 95.5 64 M104.5 64 Q111 59.5 117.5 64" stroke="#2a211c" stroke-width="1.6"
+            fill="none" stroke-linecap="round" />
+          <path d="M83 66.5 Q89 69 95 66.5 M105 66.5 Q111 69 117 66.5" stroke="#b98262" stroke-width="0.9" opacity="0.6"
+            fill="none" />
+
+          <!-- nose -->
+          <path d="M100 62 Q98 74 94.5 79 Q100 82.5 105.5 79 Q102 74 100 62" fill="none" stroke="#b98262"
+            stroke-width="1.3" stroke-linejoin="round" opacity="0.75" />
+          <circle cx="97" cy="80" r="0.9" fill="#8a5a42" />
+          <circle cx="103" cy="80" r="0.9" fill="#8a5a42" />
+
+          <!-- beard, moustache, mouth -->
+          <path d="M77 74 Q76 100 100 108 Q124 100 123 74 Q118 86 108 86.5 Q100 82 92 86.5 Q82 86 77 74 Z"
+            fill="url(#g-beard)" />
+          <path d="M87 86 Q100 80 113 86 Q107 90 100 88.5 Q93 90 87 86 Z" fill="#2f2520" />
+          <path d="M91.5 92 Q100 95.5 108.5 92" stroke="#9f4a45" stroke-width="2.4" fill="none"
+            stroke-linecap="round" />
+
+          <!-- arms (each rotates about its own shoulder) -->
+          <g id="arm-l">
+
+            <path d="M47 122 Q40 140 44 170 L46 214 H70 L72 168 Q74 138 70 120 Z" fill="url(#g-robe)" />
+            <path d="M52 132 Q50 170 52 212" stroke="rgba(0,0,0,0.25)" stroke-width="2" fill="none" />
+            <rect x="44" y="203" width="28" height="12" rx="2" fill="url(#g-trim)" />
+            <g transform="translate(58 214)">
+              <rect x="-7" y="-2" width="14" height="16" rx="6" fill="#e2b48b" />
+              <rect x="-8" y="11" width="3.6" height="12" rx="1.8" fill="#e2b48b" transform="rotate(6 -6 11)" />
+              <rect x="-3.8" y="12" width="3.6" height="14" rx="1.8" fill="#e2b48b" />
+              <rect x="0.6" y="12" width="3.6" height="14" rx="1.8" fill="#e2b48b" />
+              <rect x="5" y="11" width="3.4" height="12" rx="1.7" fill="#e2b48b" transform="rotate(-6 6.7 11)" />
+              <ellipse cx="-9" cy="6" rx="3" ry="6" fill="#d9a67c" transform="rotate(18 -9 6)" />
+              <g transform="translate(0 15)">
+                <g class="spell">
+                  <circle class="sp-a" r="17" fill="none" stroke="#f97316" stroke-width="2" stroke-dasharray="3 5" />
+                  <circle class="sp-b" r="10" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="10 6" />
+                  <circle r="3" fill="#fff" />
+                </g>
+              </g>
+            </g>
+
+          </g>
+          <g id="arm-r">
+            <g transform="translate(200 0) scale(-1 1)">
+              <path d="M47 122 Q40 140 44 170 L46 214 H70 L72 168 Q74 138 70 120 Z" fill="url(#g-robe)" />
+              <path d="M52 132 Q50 170 52 212" stroke="rgba(0,0,0,0.25)" stroke-width="2" fill="none" />
+              <rect x="44" y="203" width="28" height="12" rx="2" fill="url(#g-trim)" />
+              <g transform="translate(58 214)">
+                <rect x="-7" y="-2" width="14" height="16" rx="6" fill="#e2b48b" />
+                <rect x="-8" y="11" width="3.6" height="12" rx="1.8" fill="#e2b48b" transform="rotate(6 -6 11)" />
+                <rect x="-3.8" y="12" width="3.6" height="14" rx="1.8" fill="#e2b48b" />
+                <rect x="0.6" y="12" width="3.6" height="14" rx="1.8" fill="#e2b48b" />
+                <rect x="5" y="11" width="3.4" height="12" rx="1.7" fill="#e2b48b" transform="rotate(-6 6.7 11)" />
+                <ellipse cx="-9" cy="6" rx="3" ry="6" fill="#d9a67c" transform="rotate(18 -9 6)" />
+                <g transform="translate(0 15)">
+                  <g class="spell">
+                    <circle class="sp-a" r="17" fill="none" stroke="#f97316" stroke-width="2" stroke-dasharray="3 5" />
+                    <circle class="sp-b" r="10" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="10 6" />
+                    <circle r="3" fill="#fff" />
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- =====================================
+         FAKE RECENT CHAT SCENES
+    ====================================== -->
+  <div id="fx-stage" class="fx-stage" role="dialog" aria-modal="true" aria-label="Recent chat" aria-hidden="true">
+    <div class="fx-backdrop"></div>
+    <div id="fx-scene" class="fx-scene"></div>
+    <button id="fx-skip" class="fx-skip" type="button">Skip ✕</button>
+  </div>
+
+  <!-- SAVAI FEATURE SHOWCASE -->
+  <dialog id="features-dialog" class="features-dialog" aria-labelledby="features-heading">
+    <div class="features-panel">
+      <div class="features-topbar">
+        <span class="features-eyebrow">BEHIND THE CHAOS // PROJECT SHOWCASE</span>
+        <button id="features-close" class="features-close" type="button" aria-label="Close features">✕</button>
+      </div>
+      <div class="features-intro">
+        <span class="features-mark" aria-hidden="true">⚡</span>
+        <h2 id="features-heading">Explore <em>SavAI</em></h2>
+        <p>A sarcastic AI chatbot with an animated personality. Here's what makes the chaos work.</p>
+      </div>
+      <div class="features-grid">
+        <article class="feature-card"><span class="feature-icon">🧠</span>
+          <h3>AI-Powered Chat</h3>
+          <p>Conversations powered by Google's Gemini API through a C# ASP.NET Core backend, with a deliberately
+            sarcastic personality.</p>
+        </article>
+        <article class="feature-card"><span class="feature-icon">🔥</span>
+          <h3>Roast-O-Meter™</h3>
+          <p>A visual intensity meter that climbs as SavAI successfully replies, with changing commentary at each level.
+          </p>
+        </article>
+        <article class="feature-card"><span class="feature-icon">👻</span>
+          <h3>Wandering Troublemakers</h3>
+          <p>Six rotating visitors — fly, truck, UFO, cockroach, ghost and Grim Reaper — with interactive quotes and
+            animated entrances.</p>
+        </article>
+        <article class="feature-card"><span class="feature-icon">🏗️</span>
+          <h3>Crane-Powered Sidebar</h3>
+          <p>A custom SVG tow truck operates the sidebar with coordinated opening and closing animations.</p>
+        </article>
+        <article class="feature-card"><span class="feature-icon">💬</span>
+          <h3>Conversation Controls</h3>
+          <p>Multi-message context, a fresh-chat confirmation and playful interactions with the fictional recent-chat
+            list.</p>
+        </article>
+        <article class="feature-card"><span class="feature-icon">🪄</span>
+          <h3>Wizard Portals</h3>
+          <p>An animated three-portal About Me experience, complete with a wizard and glowing magical effects.</p>
+        </article>
+        <article class="feature-card"><span class="feature-icon">🧥</span>
+          <h3>Hoodie Guy</h3>
+          <p>An interactive character perched on the Roast-O-Meter who follows the layout and has plenty to say when
+            clicked.</p>
+        </article>
+        <article class="feature-card"><span class="feature-icon">📱</span>
+          <h3>Responsive Interface</h3>
+          <p>A mobile-friendly chat experience with adaptable layout, accessible buttons and a scrollable conversation
+            area.</p>
+        </article>
+      </div>
+      <section class="features-tech" aria-label="Technologies used">
+        <div><span class="features-eyebrow">UNDER THE HOOD</span>
+          <h3>Built with</h3>
+        </div>
+        <div class="features-tags">
+          <span>C#</span><span>.NET 10</span><span>ASP.NET Core</span><span>Gemini API</span>
+          <span>JavaScript</span><span>HTML5</span><span>CSS3</span><span>SVG</span>
+        </div>
+      </section>
+      <p class="features-footer">Designed to demonstrate AI integration, frontend interaction and a healthy disregard
+        for boring interfaces.</p>
+    </div>
+  </dialog>
+
+  <script src="features.js"></script>
   <script src="crane.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
   <script src="index.js"></script>
+  <script src="portal.js"></script>
+  <script src="chats.js"></script>
+
+
+  <!-- SAVAI WANDERING TROUBLEMAKERS -->
+
+  <link rel="stylesheet" href="/wanderers.css">
+  <script src="/wanderers.js"></script>
+
 
 </body>
 

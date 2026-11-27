@@ -1,0 +1,536 @@
+/* =====================================
+   SAVAI - ANNOYING FLY
+===================================== */
+
+/* Container for the moving fly */
+#savai-fly {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 65px;
+  height: 65px;
+
+  z-index: 450;
+  cursor: pointer;
+
+  background: transparent;
+  border: none;
+  padding: 0;
+
+  /* Movement is controlled by JavaScript */
+  will-change: transform;
+}
+
+/* Fly image */
+#savai-fly img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* Speech cloud */
+.fly-speech {
+  position: fixed;
+  z-index: 451;
+
+  max-width: min(260px, 80vw);
+  padding: 14px 18px;
+
+  background: transparent;
+  color: white;
+
+  border: 2px solid #f97316;
+  border-radius: 22px;
+
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.fly-speech.visible {
+  opacity: 1;
+}
+
+
+/* =====================================
+   SAVAI - ROAD RAGE TRUCK
+===================================== */
+
+#savai-truck {
+  position: fixed;
+  left: 0;
+  bottom: 0px;
+
+  width: 135px;
+  height: 95px;
+
+  padding: 0;
+  border: none;
+  background: transparent;
+
+  cursor: pointer;
+  z-index: 440;
+
+  will-change: transform;
+}
+
+#savai-truck img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  transform: translateY(28px);
+
+}
+
+/* Truck speech bubble */
+.truck-speech {
+  position: fixed;
+  z-index: 441;
+
+  max-width: min(270px, 80vw);
+  padding: 10px 14px;
+
+  background: transparent;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 15px;
+
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+
+  text-shadow: 0 2px 5px #000,
+    0 0 10px #000;
+
+  pointer-events: none;
+
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.truck-speech.visible {
+  opacity: 1;
+}
+
+
+/* =====================================
+   SAVAI - JUDGMENTAL CROW
+===================================== */
+
+#savai-crow {
+  position: fixed;
+  width: 95px;
+  height: 120px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: 9999;
+}
+
+#savai-crow img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.5));
+}
+
+#savai-crow:hover img {
+  filter:
+    brightness(1.55) contrast(1.15) drop-shadow(0 0 12px rgba(249, 115, 22, 0.65));
+}
+
+#savai-crow:hover img {
+  filter:
+    drop-shadow(0 0 5px rgba(255, 255, 255, 0.8)) drop-shadow(0 0 14px rgba(249, 115, 22, 0.8));
+}
+
+/* Transparent quote */
+.crow-speech {
+  position: fixed;
+  z-index: 10000;
+
+  max-width: min(280px, 80vw);
+  padding: 12px 16px;
+
+  background: rgba(30, 31, 40, 0.95);
+  color: #ffffff;
+
+  border: 1px solid #f97316;
+  border-radius: 14px;
+
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+
+  transition: opacity 0.2s ease;
+}
+
+.crow-speech.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.crow-speech.visible {
+  opacity: 1;
+}
+
+
+/* =====================================
+   SAVAI - DISAPPOINTED UFO
+===================================== */
+
+#savai-ufo {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 110px;
+  height: 65px;
+
+  padding: 0;
+  border: none;
+  background: transparent;
+
+  cursor: pointer;
+  z-index: 460;
+
+  will-change: transform;
+}
+
+#savai-ufo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+
+  filter: drop-shadow(0 0 7px rgba(0, 255, 255, 0.35));
+}
+
+/* Cone-shaped tractor beam */
+#ufo-beam {
+  position: fixed;
+  width: 190px;
+  height: 240px;
+
+  z-index: 459;
+  pointer-events: none;
+
+  background: linear-gradient(to bottom,
+      rgba(249, 115, 22, 0.55),
+      rgba(249, 115, 22, 0.22),
+      rgba(249, 115, 22, 0));
+
+  clip-path: polygon(45% 0%,
+      55% 0%,
+      100% 100%,
+      0% 100%);
+
+  filter: blur(3px);
+  opacity: 0;
+
+  transition: opacity 0.3s ease;
+}
+
+#ufo-beam.active {
+  opacity: 1;
+}
+
+/* UFO sarcastic quotes */
+.ufo-speech {
+  position: fixed;
+  z-index: 461;
+
+  max-width: min(280px, 80vw);
+  padding: 10px 14px;
+
+  background: transparent;
+  color: #ffffff;
+  border: none;
+
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+
+  text-shadow:
+    0 2px 5px #000,
+    0 0 10px #000;
+
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.ufo-speech.visible {
+  opacity: 1;
+}
+
+
+/* =====================================
+   SAVAI - PANIC COCKROACH
+===================================== */
+
+#savai-cockroach {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 75px;
+  height: 75px;
+
+  padding: 0;
+  border: none;
+  background: transparent;
+
+  cursor: pointer;
+  z-index: 470;
+
+  transform-origin: center center;
+  will-change: transform;
+}
+
+#savai-cockroach img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.cockroach-speech {
+  position: fixed;
+  z-index: 471;
+
+  max-width: min(270px, 80vw);
+  padding: 10px 14px;
+
+  background: transparent;
+  color: white;
+  border: none;
+
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+
+  text-shadow:
+    0 2px 5px #000,
+    0 0 10px #000;
+
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.cockroach-speech.visible {
+  opacity: 1;
+}
+
+/* =====================================
+   SAVAI - PETTY GHOST
+===================================== */
+#savai-ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100px;
+  height: 100px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: 470;
+  will-change: transform, opacity;
+}
+
+#savai-ghost img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.ghost-speech {
+  position: fixed;
+  z-index: 471;
+  max-width: min(270px, 80vw);
+  padding: 10px 14px;
+  background: transparent;
+  color: white;
+  border: none;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  text-shadow: 0 2px 5px #000, 0 0 10px #000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.ghost-speech.visible {
+  opacity: 1;
+}
+
+
+/* =====================================
+   GRIM REAPER — SOUL WHISPER
+===================================== */
+
+.reaper-speech {
+  background: rgba(5, 12, 22, 0.88);
+  color: #d6f4ff;
+
+  border: 1px solid rgba(116, 213, 255, 0.55);
+  border-radius: 14px;
+
+  padding: 14px 20px;
+
+  font-family: Georgia, serif;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.5;
+  text-align: center;
+
+  text-shadow:
+    0 0 5px rgba(130, 220, 255, 0.8),
+    0 0 12px rgba(85, 185, 255, 0.5);
+
+  box-shadow:
+    0 0 12px rgba(70, 170, 255, 0.25),
+    inset 0 0 15px rgba(70, 170, 255, 0.08);
+
+  backdrop-filter: none;
+}
+
+/* Subtle supernatural shimmer */
+.reaper-speech.visible {
+  animation: soulWhisperGlow 2.5s ease-in-out infinite;
+}
+
+@keyframes soulWhisperGlow {
+
+  0%,
+  100% {
+    text-shadow:
+      0 0 5px rgba(130, 220, 255, 0.6),
+      0 0 10px rgba(85, 185, 255, 0.3);
+  }
+
+  50% {
+    text-shadow:
+      0 0 8px rgba(170, 235, 255, 1),
+      0 0 18px rgba(85, 185, 255, 0.7);
+  }
+}
+
+
+/* =====================================
+   SOUL WHISPER — DISSOLVE
+===================================== */
+
+.reaper-speech.soul-dissolve {
+  animation: soulDissolve 0.5s ease-out forwards !important;
+  pointer-events: none;
+}
+
+@keyframes soulDissolve {
+  0% {
+    opacity: 1;
+    filter: blur(0);
+    translate: 0 0;
+  }
+
+  50% {
+    opacity: 0.6;
+    filter: blur(2px);
+    translate: 0 -7px;
+  }
+
+  100% {
+    opacity: 0;
+    filter: blur(7px);
+    translate: 0 -18px;
+  }
+}
+
+/* =============================================
+   SAVAI — QUOTES: DESKTOP TRANSPARENT,
+   MOBILE CONTAINED SPEECH BUBBLES
+   Keep at the END of wanderers.css.
+============================================= */
+.fly-speech,
+.truck-speech,
+.crow-speech,
+.ufo-speech,
+.cockroach-speech,
+.ghost-speech,
+.reaper-speech {
+  background: transparent;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+@media (max-width: 600px) {
+  #savai-crow {
+    width: 52px;
+    height: 66px;
+  }
+
+  .fly-speech,
+  .truck-speech,
+  .crow-speech,
+  .ufo-speech,
+  .cockroach-speech,
+  .ghost-speech,
+  .reaper-speech {
+    background: rgba(25, 25, 35, 0.96);
+    border: 1px solid #f97316;
+    outline: none;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.55);
+    padding: 7px 9px;
+    max-width: min(195px, 64vw);
+    font-size: 11px;
+    line-height: 1.35;
+  }
+
+  .crow-speech {
+    font-size: 10px;
+    max-width: min(170px, 58vw);
+  }
+}
+
+@media (max-width: 600px) {
+  #savai-crow {
+    transform: translateY(30px);
+  }
+}
