@@ -107,6 +107,7 @@ chatForm.addEventListener("submit", async function (event) {
         messages: conversationHistory
       })
     });
+
     // Convert the JSON response into a JavaScript object
     const data = await response.json();
     // Check whether the API request succeeded
