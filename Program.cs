@@ -8,6 +8,19 @@ var builder = WebApplication.CreateBuilder(args);
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("MyLoungePolicy", policy =>
+    {
+        policy.WithOrigins(
+                "https://saitejar.com",
+                "https://www.saitejar.com"
+            )
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+    });
+});
+
 builder.Services.AddHttpClient("Gemini", client =>
 {
     client.BaseAddress = new Uri(
@@ -56,6 +69,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseCors("MyLoungePolicy");
 
 var summaries = new[]
 {
