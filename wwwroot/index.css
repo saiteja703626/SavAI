@@ -3169,3 +3169,13 @@ body {
 .fx-stage {
   z-index: 10000;
 }
+
+
+/* Centre the New Chat confirmation dialog */
+#new-chat-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 32px);
+}
